@@ -1,0 +1,20 @@
+MEIN BEGLEITER 1.10.8 – RÜCKSICHERUNG & BEZEICHNUNGEN
+
+Fehlerkorrektur
+- Verschlüsselte Sicherungen aus Version 1.10.4 werden wieder freigegeben.
+- Zusätzlich sind die kompatiblen Versionen 1.10.5, 1.10.6 und 1.10.7 zugelassen.
+- Verschlüsselung, Kennwortprüfung, Datenstrukturprüfung, Dokumentprüfung und
+  Sicherheitskopie vor dem Ersetzen bleiben unverändert aktiv.
+
+Bedienung
+- Der Gesundheitsbereich ist bei neuen Kosteneinträgen zunächst leer.
+- Der Pfeil öffnet eine echte Auswahlliste. „Nicht zugeordnet“ bleibt als
+  bewusste Auswahl erhalten.
+- Bereits gespeicherte Gesundheitsbereiche bleiben beim Bearbeiten erhalten.
+
+Bezeichnungen
+- „Kalender-Testversion“ wurde aus der sichtbaren App und dem Kalenderbericht
+  entfernt.
+- App-Name: „Mein Begleiter – Persönliche App 1.10.8“.
+
+Stand: 02.11.2026

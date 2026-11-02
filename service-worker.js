@@ -1,15 +1,15 @@
-const CACHE = 'mein-begleiter-kalender-test-cache-v1-10-7-bereinigt-2';
+const CACHE = 'mein-begleiter-kalender-test-cache-v1-10-8-ruecksicherung';
 const BASIS = new URL('./', self.location.href).pathname;
 const PFLICHTDATEIEN = [
   BASIS,
   BASIS + 'index.html',
   BASIS + 'v19124.css',
   BASIS + 'v19124.js',
-  BASIS + 'v1912510.css?v=personal-9',
-  BASIS + 'v1912510.js?v=personal-9',
+  BASIS + 'v1912510.css?v=personal-10',
+  BASIS + 'v1912510.js?v=personal-10',
   BASIS + 'kosten-erweiterung.js?v=1.10.5',
   BASIS + 'kosten-erstattung-1.10.6.js?v=1.10.6',
-  BASIS + 'doppelpruefung-1.10.7.js?v=1.10.7',
+  BASIS + 'doppelpruefung-1.10.7.js?v=1.10.8',
   BASIS + 'manifest.webmanifest',
   BASIS + 'kalender.css',
   BASIS + 'kalender-engine.js',

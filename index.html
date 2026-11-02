@@ -7,7 +7,7 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#225b56" />
-    <title>Mein Begleiter 1.10.7 – Persönliche App</title>
+    <title>Mein Begleiter 1.10.8 – Persönliche App</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./icons/favicon-64.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" />
@@ -1701,7 +1701,7 @@
           </button>
         </nav>
         <div class="seitenfuss">
-          <strong>Version 1.10.7</strong><br />Persönliche App-Version
+          <strong>Version 1.10.8</strong><br />Persönliche App-Version
         </div>
       </aside>
       <main>
@@ -2677,7 +2677,7 @@
                 <span>Persönlicher Browser-Speicher</span>
               </div>
               <p>
-                <strong>Mein Begleiter 1.10.7 – Persönliche App</strong>
+                <strong>Mein Begleiter 1.10.8 – Persönliche App</strong>
               </p>
               <p>
                 Ihre Einträge werden ausschließlich lokal im persönlichen
@@ -7010,7 +7010,7 @@
           pass = $("#geraetePasswort"),
           pass2 = $("#geraetePasswort2"),
           weiter = $("#geraeteWeiter");
-        const APP_VERSION_GERAETEWECHSEL = "1.10.7";
+        const APP_VERSION_GERAETEWECHSEL = "1.10.8";
         const DATENSTRUKTUR_VERSION = "1.8";
         const SICHERUNGSFORMAT_VERSION = 2;
         const MAX_DATEIGROESSE = 250 * 1024 * 1024;
@@ -7287,7 +7287,14 @@
             throw new Error("Die Sicherung verwendet eine nicht unterstützte Datenstruktur.");
           if ((inhalt.edition !== edition && inhalt.edition !== "praxistest") || !inhalt.daten || !Array.isArray(inhalt.daten.eintraege))
             throw new Error("Das Paket ist unvollständig oder gehört zu einer anderen Ausgabe.");
-          if (inhalt.appVersion !== "1.8.3" && inhalt.appVersion !== "1.8.4" && inhalt.appVersion !== "1.8.5" && inhalt.appVersion !== "1.8.6" && inhalt.appVersion !== "1.8.6.1" && inhalt.appVersion !== "1.9.0" && inhalt.appVersion !== "1.9.0.1" && inhalt.appVersion !== "1.9.1" && inhalt.appVersion !== "1.9.1.1" && inhalt.appVersion !== "1.9.1.2" && inhalt.appVersion !== "1.9.1.2.1" && inhalt.appVersion !== "1.9.1.2.2" && inhalt.appVersion !== "1.9.1.2.3" && inhalt.appVersion !== "1.10.3" && inhalt.appVersion !== "1.10.2" && inhalt.appVersion !== "1.10.1" && inhalt.appVersion !== "1.10.0" && inhalt.appVersion !== "1.9.1.2.5.10" && inhalt.appVersion !== APP_VERSION_GERAETEWECHSEL)
+          const freigegebeneVersionen = new Set([
+            "1.8.3", "1.8.4", "1.8.5", "1.8.6", "1.8.6.1",
+            "1.9.0", "1.9.0.1", "1.9.1", "1.9.1.1", "1.9.1.2",
+            "1.9.1.2.1", "1.9.1.2.2", "1.9.1.2.3", "1.9.1.2.5.10",
+            "1.10.0", "1.10.1", "1.10.2", "1.10.3", "1.10.4",
+            "1.10.5", "1.10.6", "1.10.7", APP_VERSION_GERAETEWECHSEL,
+          ]);
+          if (!freigegebeneVersionen.has(String(inhalt.appVersion || "")))
             throw new Error(`Die Programmversion ${inhalt.appVersion || "unbekannt"} ist nicht freigegeben.`);
           if (!inhalt.mitDokumenten || !Array.isArray(inhalt.dokumente))
             throw new Error("Für den sicheren Gerätewechsel müssen die Dokumente vollständig enthalten sein.");
@@ -7465,7 +7472,7 @@
                 vorbereiteteRuecksicherung = await ruecksicherungVorbereiten(kennwort);
               }
               $("#geraetePruefung").innerHTML =
-        `<strong>✓ Entschlüsselung und Integritätsprüfung bestanden</strong><p>Datei: ${esc(importDatei.name)} · ${dateigroesse(importDatei.size)}</p><p>Erstellt: ${new Date(innen.erstelltAm).toLocaleString("de-DE")} auf ${esc(innen.quellgeraet)} · Quellversion ${esc(innen.appVersion)}</p><p>Sicherungskennung: ${esc(innen.sicherungsId)}</p><p>${stats.eintraege} Einträge · ${stats.termine} Termine · ${stats.fragen} Fragen · ${stats.medikamente} Medikamente · ${stats.kalenderPlaene} Kalenderpläne</p><p>${stats.dokumente} Dokumentenmappen · ${stats.seiten} Dokumentseiten · ${dateigroesse(stats.dokumentBytes)}</p><p>Speicher: ${esc(speicher.text)}</p><p>Auf diesem Gerät vorhanden: ${ziel.eintraege} Einträge · ${ziel.dokumente} Dokumentenmappen.</p>${zielIstLeer ? '<p><strong>✓ Das Zielgerät ist vollständig leer. Eine Rücksicherung ist nicht erforderlich.</strong></p>' : '<p><strong>Vorhandene Zieldaten werden ersetzt. Laden Sie deshalb zuerst die verschlüsselte Rücksicherung herunter.</strong></p>'}<p><strong>Eine Zusammenführung ist in Version 1.10.5 sicherheitshalber deaktiviert.</strong></p>`;
+        `<strong>✓ Entschlüsselung und Integritätsprüfung bestanden</strong><p>Datei: ${esc(importDatei.name)} · ${dateigroesse(importDatei.size)}</p><p>Erstellt: ${new Date(innen.erstelltAm).toLocaleString("de-DE")} auf ${esc(innen.quellgeraet)} · Quellversion ${esc(innen.appVersion)}</p><p>Sicherungskennung: ${esc(innen.sicherungsId)}</p><p>${stats.eintraege} Einträge · ${stats.termine} Termine · ${stats.fragen} Fragen · ${stats.medikamente} Medikamente · ${stats.kalenderPlaene} Kalenderpläne</p><p>${stats.dokumente} Dokumentenmappen · ${stats.seiten} Dokumentseiten · ${dateigroesse(stats.dokumentBytes)}</p><p>Speicher: ${esc(speicher.text)}</p><p>Auf diesem Gerät vorhanden: ${ziel.eintraege} Einträge · ${ziel.dokumente} Dokumentenmappen.</p>${zielIstLeer ? '<p><strong>✓ Das Zielgerät ist vollständig leer. Eine Rücksicherung ist nicht erforderlich.</strong></p>' : '<p><strong>Vorhandene Zieldaten werden ersetzt. Laden Sie deshalb zuerst die verschlüsselte Rücksicherung herunter.</strong></p>'}<p><strong>Eine Zusammenführung ist in Version 1.10.8 sicherheitshalber deaktiviert.</strong></p>`;
               $("#geraetePruefung").hidden = false;
               pass.disabled = true;
               weiter.textContent = zielIstLeer
@@ -8588,7 +8595,7 @@
 </dialog>
 <script id="bedienoptimierung-v186-script">
 (() => {
-  const APP_VERSION = '1.10.7';
+  const APP_VERSION = '1.10.8';
   const MODUS_KEY = 'mein-begleiter-kalender-test-v1-9-1-ansicht';
   const START_KEY = 'mein-begleiter-kalender-test-v1-9-1-startauswahl';
   const ua = navigator.userAgent;
@@ -9272,12 +9279,12 @@
 })();
 </script>
 <link rel="stylesheet" href="v19124.css">
-<link rel="stylesheet" href="v1912510.css?v=personal-9">
+<link rel="stylesheet" href="v1912510.css?v=personal-10">
 <script src="v19124.js"></script>
-<script src="v1912510.js?v=personal-9"></script>
+<script src="v1912510.js?v=personal-10"></script>
 <script src="kosten-erweiterung.js?v=1.10.5"></script>
 <script src="kosten-erstattung-1.10.6.js?v=1.10.6"></script>
-<script src="doppelpruefung-1.10.7.js?v=1.10.7"></script>
+<script src="doppelpruefung-1.10.7.js?v=1.10.8"></script>
 <link rel="stylesheet" href="kalender.css">
 <script src="kalender-engine.js"></script>
 <script src="kalender.js"></script>

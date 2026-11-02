@@ -1,0 +1,16 @@
+MEIN BEGLEITER 1.10.8 – KURZTEST
+
+1. App öffnen und prüfen, ob Version 1.10.8 angezeigt wird.
+2. Sicherung & Gerätewechsel öffnen.
+3. Verschlüsselte Sicherung aus Version 1.10.4 auswählen.
+4. Kennwort eingeben und Paket prüfen.
+5. Kontrollieren, ob Quellversion, Einträge, Dokumente und Kalenderpläne in der
+   Zusammenfassung plausibel angezeigt werden.
+6. Vor dem Ersetzen die angebotene Rücksicherung herunterladen und bestätigen.
+7. Geprüfte Sicherung übernehmen und danach stichprobenartig Übersicht,
+   Termine, Medikamente, Kosten und Dokumente öffnen.
+8. Neuen Kostenposten öffnen: Gesundheitsbereich muss leer sein; der Pfeil
+   muss die Auswahlliste öffnen.
+
+Wichtig: Die alte Sicherungsdatei bis zum Abschluss des Tests unverändert
+aufbewahren.
