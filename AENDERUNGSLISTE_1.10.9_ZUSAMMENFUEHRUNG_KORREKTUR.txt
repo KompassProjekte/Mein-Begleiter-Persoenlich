@@ -1,0 +1,25 @@
+MEIN BEGLEITER – VERSION 1.10.9
+Korrektur der sicheren Datenzusammenführung – Testversion V2
+Stand: 25.11.2026
+
+1. FEHLERBEHEBUNG
+- In der produktiven Funktion mergeDocuments wurde eine Dokumentseiten-Variable vor ihrer Deklaration verwendet.
+- Die Seite wird nun zuerst normalisiert (Dateityp und geprüfte Byte-Größe), danach wird ihre Signatur gebildet und auf Duplikate geprüft.
+- Identische Seiten werden einmal übernommen; unterschiedliche Dateiinhalte bleiben erhalten.
+
+2. TESTS VERBESSERT
+- tests/zusammenfuehrung.cjs verwendet jetzt die produktiven Funktionen canon, mergeArray, mergeObject, mergeDocuments und mergeData direkt aus index.html.
+- Die zuvor separat implementierte Testkopie wurde entfernt.
+- Die produktiven Funktionen decrypt, validate und encryptPackage werden ebenfalls direkt aus index.html in den Regressionstests ausgeführt.
+- Dadurch prüft der Regressionstest den tatsächlichen Anwendungscode.
+- Zusätzliche Prüfungen: ungültige Base64-Daten, falsche Dokumentseitengröße, Mappen-Metadatenkonflikt, Byte-genauer Dokumentvergleich nach Verschlüsselung und erneuter Entschlüsselung.
+
+3. SICHERHEIT UND DATEN
+- Keine Änderung am AES-256-GCM-/PBKDF2-Sicherungsverfahren.
+- Keine Änderung an den Originaldateien oder am lokalen Datenbestand durch den Zusammenführungsablauf.
+- Die Zusammenführung erzeugt weiterhin eine neue verschlüsselte .mbg-Datei zum Download.
+
+4. WICHTIGE GRENZE
+- Es wurden ausschließlich synthetische Testdaten verwendet.
+- Die echten PC- und Tablet-Sicherungen wurden nicht geöffnet oder getestet.
+- Die Freigabe für den Einsatz mit persönlichen Sicherungen erfolgt erst nach dem kontrollierten Test mit echten Sicherungsdateien und einer erfolgreichen Wiederherstellung auf einem zweiten Testgerät.

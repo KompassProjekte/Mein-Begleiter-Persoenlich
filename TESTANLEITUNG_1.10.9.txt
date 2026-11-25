@@ -1,0 +1,14 @@
+TESTANLEITUNG – MEIN BEGLEITER 1.10.9 SEITENABGLEICH V2
+
+1. Diese ZIP-Datei in einen NEUEN, separaten Ordner entpacken. Nicht über die vorherige Testversion und niemals über die persönliche App entpacken.
+2. Lokalen Server wie zuvor starten.
+3. Browseradresse http://127.0.0.1:8000/ öffnen.
+4. Unter Sicherung die Funktion „Zwei Sicherungen zusammenführen (Test)“ öffnen.
+5. Vor dem Test sicherstellen, dass zwei getrennte Kopien der .mbg-Quelldateien vorhanden sind. Die Originale sicher aufbewahren.
+6. Kennwörter ausschließlich direkt in der lokalen App eingeben. Niemals in Chat, E-Mail oder GitHub mitteilen.
+7. Zuerst nur die Prüfung und Vorschau durchführen. Angezeigte Mengen kontrollieren. Bei Unklarheiten abbrechen.
+8. Erst nach bestätigter Vorschau die neue gemeinsame Sicherung erzeugen. Die Quelldateien bleiben unverändert.
+9. Die gemeinsame Sicherung NICHT in die persönliche App einspielen, bevor ein separater Wiederherstellungstest mit einer Testkopie durchgeführt wurde.
+10. Testdatei und Ergebnisprotokoll aufbewahren.
+
+Hinweis: Dieser Stand ist weiterhin TESTVERSION. Der Test mit privaten Originaldateien und der vollständige Zweitgeräte-Restore stehen noch aus.

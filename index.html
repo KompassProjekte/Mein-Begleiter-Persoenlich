@@ -7,7 +7,7 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <meta name="theme-color" content="#225b56" />
-    <title>Mein Begleiter 1.10.8 – Persönliche App</title>
+    <title>Mein Begleiter 1.10.9 – Persönliche App</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./icons/favicon-64.png" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" />
@@ -1701,7 +1701,7 @@
           </button>
         </nav>
         <div class="seitenfuss">
-          <strong>Version 1.10.8</strong><br />Persönliche App-Version
+          <strong>Version 1.10.9</strong><br />Persönliche App-Version
         </div>
       </aside>
       <main>
@@ -2576,6 +2576,8 @@
                 hidden
               /><button class="knopf sekundaer" id="geraeteImport">
                 📲 Verschlüsselte Sicherung wiederherstellen
+              </button><button class="knopf sekundaer" id="geraeteZusammenfuehren" type="button">
+                🔀 Zwei Sicherungen zusammenführen (Test)
               </button>
             </div>
             <div class="datenschutz">
@@ -2677,7 +2679,7 @@
                 <span>Persönlicher Browser-Speicher</span>
               </div>
               <p>
-                <strong>Mein Begleiter 1.10.8 – Persönliche App</strong>
+                <strong>Mein Begleiter 1.10.9 – Persönliche App</strong>
               </p>
               <p>
                 Ihre Einträge werden ausschließlich lokal im persönlichen
@@ -6951,6 +6953,106 @@
         }
       }
     </style>
+
+    <dialog id="mergeDialog" style="max-width:760px;width:min(94vw,760px)">
+      <div class="dialog-kopf"><div><h3>Sichere Datenzusammenführung – Testversion 1.10.9</h3><p class="hinweis">Zwei .mbg-Dateien werden getrennt entschlüsselt. Die Originaldateien und der aktuelle Datenbestand bleiben unverändert.</p></div><button class="schliessen" id="mergeClose" type="button">×</button></div>
+      <div class="dialog-inhalt" style="display:grid;gap:12px">
+        <label><strong>1. Sicherungsdatei vom PC oder Tablet</strong><input id="mergeFileA" type="file" accept=".mbg,application/json,application/octet-stream" /></label>
+        <label><strong>Kennwort der ersten Sicherung</strong><input id="mergePassA" type="password" autocomplete="off" /></label>
+        <label><strong>2. Zweite Sicherungsdatei</strong><input id="mergeFileB" type="file" accept=".mbg,application/json,application/octet-stream" /></label>
+        <label><strong>Kennwort der zweiten Sicherung</strong><input id="mergePassB" type="password" autocomplete="off" /></label>
+        <hr/>
+        <label><strong>Kennwort für die neue gemeinsame Sicherung (mindestens 12 Zeichen)</strong><input id="mergeOutPass" type="password" autocomplete="new-password" minlength="12" /></label>
+        <label><strong>Neues Kennwort wiederholen</strong><input id="mergeOutPass2" type="password" autocomplete="new-password" minlength="12" /></label>
+        <label><input id="mergeShow" type="checkbox"/> Kennwörter anzeigen</label>
+        <div id="mergeStatus" class="geraete-pruefung" role="status">Bitte beide Sicherungen und ihre jeweiligen Kennwörter auswählen.</div>
+        <div class="datenschutz"><strong>Wichtige Sicherheitsregel</strong><p>Es werden keine Daten auf diesem Gerät überschrieben. Bei widersprüchlichen Datensätzen mit gleicher ID wird abgebrochen, statt Inhalte stillschweigend zu verwerfen. Das Ergebnis wird als neue verschlüsselte .mbg-Datei heruntergeladen.</p></div>
+      </div>
+      <div class="dialog-fuss"><button class="knopf sekundaer" id="mergeCancel" type="button">Abbrechen</button><button class="knopf" id="mergeRun" type="button">🔐 Prüfen und gemeinsame Sicherung erstellen</button></div>
+    </dialog>
+    <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const dlg = $('mergeDialog'), status = $('mergeStatus'), run = $('mergeRun');
+      const ITER = 600000, enc = new TextEncoder(), dec = new TextDecoder();
+      const b64bytes = s => { const raw=atob(s), out=new Uint8Array(raw.length); for(let i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i); return out; };
+      const bytes64 = b => { let raw=''; for(let i=0;i<b.length;i+=32768) raw+=String.fromCharCode(...b.subarray(i,i+32768)); return btoa(raw); };
+      const keyFor = async (pw,salt) => { const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']); return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']); };
+      const decrypt = async (file,pw) => { if(!file || file.size>250*1024*1024) throw Error('Datei fehlt oder überschreitet 250 MB.'); const outer=JSON.parse(await file.text()); if(outer.format!=='Mein Begleiter – Geschütztes Übertragungspaket'||outer.formatVersion!==2||outer.verfahren!=='AES-256-GCM'||outer.iterationen!==ITER) throw Error('Nicht unterstütztes .mbg-Format: '+file.name); if(!['persoenlich','praxistest'].includes(outer.edition)) throw Error('Unbekannte App-Ausgabe.'); const key=await keyFor(pw,b64bytes(outer.salz)); let plain; try { plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64bytes(outer.iv)},key,b64bytes(outer.daten)); } catch { throw Error('Kennwort falsch oder Datei beschädigt: '+file.name); } const inner=JSON.parse(dec.decode(plain)); validate(inner,file.name); return inner; };
+      const validate = (x,name) => { if(x.format!=='Mein Begleiter – Geräteübertragung'||x.formatVersion!==2||x.datenstrukturVersion!=='1.8'||!x.daten||!Array.isArray(x.daten.eintraege)||!Array.isArray(x.dokumente)) throw Error('Unvollständige oder unbekannte Sicherungsstruktur: '+name); if(!x.mitDokumenten) throw Error('Die Sicherung enthält keine vollständigen Dokumente: '+name); for(const d of x.dokumente){ if(!d||!d.id||!Array.isArray(d.seiten)) throw Error('Dokumentenmappe ohne gültige ID/Seiten: '+name); for(const p of d.seiten){ if(typeof p.daten!=='string'||!p.name) throw Error('Dokumentseite unvollständig: '+name); const n=b64bytes(p.daten).length; if(Number(p.groesse)!==n) throw Error('Größenprüfung einer Dokumentseite fehlgeschlagen: '+name); } } };
+      const encryptPackage = async (result,password) => { const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await keyFor(password,salt),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(result))); return {format:'Mein Begleiter – Geschütztes Übertragungspaket',formatVersion:2,appVersion:'1.10.9',edition:'persoenlich',verfahren:'AES-256-GCM',schluesselableitung:'PBKDF2-HMAC-SHA-256',iterationen:ITER,salz:bytes64(salt),iv:bytes64(iv),daten:bytes64(new Uint8Array(cipher))}; };
+      const canon = v => { if(Array.isArray(v)) return '['+v.map(canon).join(',')+']'; if(v&&typeof v==='object') return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}'; return JSON.stringify(v); };
+      const mergeArray = (a,b,label) => { const out=[], byId=new Map(), seen=new Set(); for(const item of [...(a||[]),...(b||[])]) { const sig=canon(item); if(item&&typeof item==='object'&&item.id!=null){ const id=String(item.id); if(byId.has(id)){ if(byId.get(id)!==sig) throw Error('Konflikt in „'+label+'“: gleiche ID '+id+' mit unterschiedlichen Inhalten. Keine Daten wurden verändert.'); continue; } byId.set(id,sig); out.push(item); } else { if(seen.has(sig)) continue; seen.add(sig); out.push(item); } } return out; };
+      const mergeObject = (a,b,label) => {
+        const out={...(a||{})};
+        for(const [k,v] of Object.entries(b||{})){
+          if(!(k in out)) out[k]=v;
+          else if(canon(out[k])!==canon(v)) {
+            const av=out[k];
+            if(av && v && typeof av==='object' && typeof v==='object' && !Array.isArray(av) && !Array.isArray(v)) out[k]=mergeObject(av,v,label+'.'+k);
+            else throw Error('Konflikt in „'+label+'“ beim Schlüssel „'+k+'“. Bitte nicht automatisch überschreiben.');
+          }
+        }
+        return out;
+      };
+      // Dokumentenmappen besitzen eine stabile ID; einzelne Seiten haben im
+      // Sicherungsformat keine eigene ID. Daher werden Seiten über ihren
+      // vollständigen Dateiinhalt (Name, Typ, Größe und Base64-Daten) dedupliziert.
+      // Gleiche Dateinamen mit unterschiedlichem Inhalt bleiben beide erhalten.
+      const mergeDocuments = (a,b) => {
+        const byId=new Map(), result=[];
+        for(const doc of [...(a||[]),...(b||[])]){
+          if(!doc || !doc.id || !Array.isArray(doc.seiten)) throw Error('Dokumentenmappe ohne gültige ID oder Seitenliste.');
+          const existing=byId.get(String(doc.id));
+          if(!existing){
+            const copy={...doc,seiten:[]};
+            byId.set(String(doc.id),copy); result.push(copy);
+          } else {
+            const metaA={...existing}, metaB={...doc};
+            delete metaA.seiten; delete metaB.seiten; delete metaA.datei; delete metaB.datei; delete metaA.groesse; delete metaB.groesse;
+            if(canon(metaA)!==canon(metaB)) throw Error('Konflikt in Dokumentenmappe „'+(doc.name||doc.id)+'“: gleiche Mappen-ID mit abweichenden Angaben. Keine Daten wurden verändert.');
+          }
+          const target=byId.get(String(doc.id)), pageSig=x=>canon({name:x.name,typ:x.typ||'application/octet-stream',groesse:Number(x.groesse),daten:x.daten}), pageMap=new Map(target.seiten.map(x=>[pageSig(x),x]));
+          for(const page of doc.seiten){
+            if(!page || typeof page.name!=='string' || typeof page.daten!=='string') throw Error('Eine Dokumentseite ist unvollständig: '+(doc.name||doc.id));
+            let bytes; try { bytes=b64bytes(page.daten); } catch { throw Error('Eine Dokumentseite enthält ungültige Dateidaten: '+page.name); }
+            if(Number(page.groesse)!==bytes.length) throw Error('Größenprüfung einer Dokumentseite fehlgeschlagen: '+page.name);
+            const normalized={...page,typ:page.typ||'application/octet-stream',groesse:bytes.length};
+            const signature=pageSig(normalized);
+            if(!pageMap.has(signature)) { target.seiten.push(normalized); pageMap.set(signature,normalized); }
+          }
+        }
+        for(const doc of result) doc.groesse=doc.seiten.reduce((sum,page)=>sum+(Number(page.groesse)||0),0);
+        return result;
+      };
+      const mergeData = (a,b) => {
+        if(!a || typeof a!=='object' || Array.isArray(a) || !b || typeof b!=='object' || Array.isArray(b)) throw Error('Die persönlichen Datenbereiche haben ein ungültiges Format.');
+        const out={}, keys=new Set([...Object.keys(a),...Object.keys(b)]);
+        const arrayKeys=new Set(['eintraege','fragen','medikamente','kalenderPlaene','einnahmen','nebenwirkungen','schritte']);
+        for(const k of keys){
+          const av=a[k], bv=b[k];
+          if(arrayKeys.has(k) || Array.isArray(av) || Array.isArray(bv)){
+            if((av!==undefined && !Array.isArray(av)) || (bv!==undefined && !Array.isArray(bv))) throw Error('Datenkonflikt: „'+k+'“ ist nicht auf beiden Geräten gleichartig gespeichert.');
+            out[k]=mergeArray(av||[],bv||[],k);
+          } else if((av && typeof av==='object') || (bv && typeof bv==='object')) {
+            if((av!==undefined && (!av || typeof av!=='object' || Array.isArray(av))) || (bv!==undefined && (!bv || typeof bv!=='object' || Array.isArray(bv)))) throw Error('Datenkonflikt im Bereich „'+k+'“.');
+            out[k]=mergeObject(av||{},bv||{},k);
+          } else {
+            if(av!==undefined && bv!==undefined && av!==bv) throw Error('Konflikt im Datenfeld „'+k+'“. Bitte manuell klären; es wurde nichts verändert.');
+            if(av!==undefined || bv!==undefined) out[k]=av!==undefined?av:bv;
+          }
+        }
+        return out;
+      };
+      const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}-${z(d.getSeconds())}`;};
+      $('geraeteZusammenfuehren').addEventListener('click',()=>{ status.textContent='Bitte beide Sicherungen auswählen.'; dlg.showModal(); });
+      const closeMerge=()=>{ dlg.close(); ['mergePassA','mergePassB','mergeOutPass','mergeOutPass2'].forEach(id=>$(id).value=''); };
+      $('mergeClose').onclick=$('mergeCancel').onclick=closeMerge;
+      $('mergeShow').onchange=e=>['mergePassA','mergePassB','mergeOutPass','mergeOutPass2'].forEach(id=>$(id).type=e.target.checked?'text':'password');
+      run.onclick=async()=>{ if(run.disabled)return; run.disabled=true; try { if(!crypto?.subtle) throw Error('Dieser Browser unterstützt keine sichere Verschlüsselung.'); const fA=$('mergeFileA').files[0],fB=$('mergeFileB').files[0],pA=$('mergePassA').value,pB=$('mergePassB').value,pO=$('mergeOutPass').value; if(!fA||!fB) throw Error('Bitte beide .mbg-Dateien auswählen.'); if(fA===fB||fA.name===fB.name&&fA.size===fB.size) throw Error('Bitte zwei unterschiedliche Sicherungsdateien auswählen.'); if(pA.length<1||pB.length<1) throw Error('Bitte beide Kennwörter eingeben.'); if(pO.length<12||pO!==$('mergeOutPass2').value) throw Error('Das neue Kennwort muss mindestens 12 Zeichen haben und identisch wiederholt werden.'); status.textContent='⏳ Erste Sicherung wird entschlüsselt und geprüft …'; const A=await decrypt(fA,pA); status.textContent='⏳ Zweite Sicherung wird entschlüsselt und geprüft …'; const B=await decrypt(fB,pB); const stat=x=>({eintraege:(x.daten.eintraege||[]).length,fragen:(x.daten.fragen||[]).length,medikamente:(x.daten.medikamente||[]).length,kalenderPlaene:(x.daten.kalenderPlaene||[]).length,einnahmen:(x.daten.einnahmen||[]).length,nebenwirkungen:(x.daten.nebenwirkungen||[]).length,schritte:(x.daten.schritte||[]).length,dokumente:(x.dokumente||[]).length,seiten:(x.dokumente||[]).reduce((n,d)=>n+(d.seiten||[]).length,0),bytes:(x.dokumente||[]).reduce((n,d)=>n+(d.seiten||[]).reduce((m,p)=>m+(Number(p.groesse)||0),0),0)}); const sa=stat(A),sb=stat(B); const preview=`PC/Quelle A: ${sa.eintraege} Einträge, ${sa.fragen} Fragen, ${sa.medikamente} Medikamente, ${sa.kalenderPlaene} Kalenderpläne, ${sa.einnahmen} Einnahmen, ${sa.nebenwirkungen} Nebenwirkungen, ${sa.schritte} Behandlungsschritte, ${sa.dokumente} Mappen / ${sa.seiten} Seiten (${sa.bytes} Bytes)\nQuelle B: ${sb.eintraege} Einträge, ${sb.fragen} Fragen, ${sb.medikamente} Medikamente, ${sb.kalenderPlaene} Kalenderpläne, ${sb.einnahmen} Einnahmen, ${sb.nebenwirkungen} Nebenwirkungen, ${sb.schritte} Behandlungsschritte, ${sb.dokumente} Mappen / ${sb.seiten} Seiten (${sb.bytes} Bytes)\n\nDie Originaldateien bleiben unverändert. Bei ID- oder Feldkonflikten wird abgebrochen. Jetzt konfliktfrei zusammenführen?`; if(!confirm(preview)){ status.textContent='Zusammenführung vom Benutzer abgebrochen. Es wurden keine Daten verändert.'; return; } status.textContent='⏳ Datenbestände werden konfliktfrei zusammengeführt …'; const daten=mergeData(A.daten,B.daten); const dokumente=mergeDocuments(A.dokumente,B.dokumente); const result={format:'Mein Begleiter – Geräteübertragung',formatVersion:2,appVersion:'1.10.9',datenstrukturVersion:'1.8',edition:'persoenlich',erstelltAm:new Date().toISOString(),sicherungsId:crypto.randomUUID?crypto.randomUUID():bytes64(crypto.getRandomValues(new Uint8Array(18))),quellgeraet:'Zusammenführung PC + Tablet',mitDokumenten:true,daten,dokumente,zusammenfuehrung:{quellen:[A.sicherungsId,B.sicherungsId],quellZeitpunkte:[A.erstelltAm,B.erstelltAm],verfahren:'ID-basierter Abgleich; Konflikte führen zum Abbruch'}}; const outer=await encryptPackage(result,pO); const blob=new Blob([JSON.stringify(outer)],{type:'application/octet-stream'}); const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Mein_Begleiter_ZUSAMMENGEFUEHRT_1.10.9_'+stamp()+'.mbg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000); const count=k=>(daten[k]||[]).length; const pages=dokumente.reduce((n,d)=>n+(d.seiten||[]).length,0); status.textContent=`✓ Zusammenführung erstellt\n${count('eintraege')} Einträge · ${count('fragen')} Fragen · ${count('medikamente')} Medikamente · ${count('kalenderPlaene')} Kalenderpläne · ${count('einnahmen')} Einnahmen · ${count('nebenwirkungen')} Nebenwirkungen · ${count('schritte')} Behandlungsschritte\n${dokumente.length} Dokumentenmappen · ${pages} Dokumentseiten\nNeue verschlüsselte Datei wurde zum Download bereitgestellt. Originaldateien und lokaler Datenbestand wurden nicht verändert.`; } catch(e){ status.textContent='⚠ '+(e.message||'Zusammenführung fehlgeschlagen.'); } finally {run.disabled=false;} };
+    })();
+    </script>
+
     <dialog id="geraeteDialog">
       <div class="dialog-kopf">
         <div>
@@ -7010,7 +7112,7 @@
           pass = $("#geraetePasswort"),
           pass2 = $("#geraetePasswort2"),
           weiter = $("#geraeteWeiter");
-        const APP_VERSION_GERAETEWECHSEL = "1.10.8";
+        const APP_VERSION_GERAETEWECHSEL = "1.10.9";
         const DATENSTRUKTUR_VERSION = "1.8";
         const SICHERUNGSFORMAT_VERSION = 2;
         const MAX_DATEIGROESSE = 250 * 1024 * 1024;
@@ -7292,7 +7394,7 @@
             "1.9.0", "1.9.0.1", "1.9.1", "1.9.1.1", "1.9.1.2",
             "1.9.1.2.1", "1.9.1.2.2", "1.9.1.2.3", "1.9.1.2.5.10",
             "1.10.0", "1.10.1", "1.10.2", "1.10.3", "1.10.4",
-            "1.10.5", "1.10.6", "1.10.7", APP_VERSION_GERAETEWECHSEL,
+            "1.10.5", "1.10.6", "1.10.7", "1.10.8", "1.10.9", APP_VERSION_GERAETEWECHSEL,
           ]);
           if (!freigegebeneVersionen.has(String(inhalt.appVersion || "")))
             throw new Error(`Die Programmversion ${inhalt.appVersion || "unbekannt"} ist nicht freigegeben.`);
@@ -7472,7 +7574,7 @@
                 vorbereiteteRuecksicherung = await ruecksicherungVorbereiten(kennwort);
               }
               $("#geraetePruefung").innerHTML =
-        `<strong>✓ Entschlüsselung und Integritätsprüfung bestanden</strong><p>Datei: ${esc(importDatei.name)} · ${dateigroesse(importDatei.size)}</p><p>Erstellt: ${new Date(innen.erstelltAm).toLocaleString("de-DE")} auf ${esc(innen.quellgeraet)} · Quellversion ${esc(innen.appVersion)}</p><p>Sicherungskennung: ${esc(innen.sicherungsId)}</p><p>${stats.eintraege} Einträge · ${stats.termine} Termine · ${stats.fragen} Fragen · ${stats.medikamente} Medikamente · ${stats.kalenderPlaene} Kalenderpläne</p><p>${stats.dokumente} Dokumentenmappen · ${stats.seiten} Dokumentseiten · ${dateigroesse(stats.dokumentBytes)}</p><p>Speicher: ${esc(speicher.text)}</p><p>Auf diesem Gerät vorhanden: ${ziel.eintraege} Einträge · ${ziel.dokumente} Dokumentenmappen.</p>${zielIstLeer ? '<p><strong>✓ Das Zielgerät ist vollständig leer. Eine Rücksicherung ist nicht erforderlich.</strong></p>' : '<p><strong>Vorhandene Zieldaten werden ersetzt. Laden Sie deshalb zuerst die verschlüsselte Rücksicherung herunter.</strong></p>'}<p><strong>Eine Zusammenführung ist in Version 1.10.8 sicherheitshalber deaktiviert.</strong></p>`;
+        `<strong>✓ Entschlüsselung und Integritätsprüfung bestanden</strong><p>Datei: ${esc(importDatei.name)} · ${dateigroesse(importDatei.size)}</p><p>Erstellt: ${new Date(innen.erstelltAm).toLocaleString("de-DE")} auf ${esc(innen.quellgeraet)} · Quellversion ${esc(innen.appVersion)}</p><p>Sicherungskennung: ${esc(innen.sicherungsId)}</p><p>${stats.eintraege} Einträge · ${stats.termine} Termine · ${stats.fragen} Fragen · ${stats.medikamente} Medikamente · ${stats.kalenderPlaene} Kalenderpläne</p><p>${stats.dokumente} Dokumentenmappen · ${stats.seiten} Dokumentseiten · ${dateigroesse(stats.dokumentBytes)}</p><p>Speicher: ${esc(speicher.text)}</p><p>Auf diesem Gerät vorhanden: ${ziel.eintraege} Einträge · ${ziel.dokumente} Dokumentenmappen.</p>${zielIstLeer ? '<p><strong>✓ Das Zielgerät ist vollständig leer. Eine Rücksicherung ist nicht erforderlich.</strong></p>' : '<p><strong>Vorhandene Zieldaten werden ersetzt. Laden Sie deshalb zuerst die verschlüsselte Rücksicherung herunter.</strong></p>'}<p><strong>Die Zusammenführung ist eine separate Testfunktion. Die normale Rücksicherung ersetzt weiterhin den vorhandenen Datenbestand.</strong></p>`;
               $("#geraetePruefung").hidden = false;
               pass.disabled = true;
               weiter.textContent = zielIstLeer
@@ -8595,7 +8697,7 @@
 </dialog>
 <script id="bedienoptimierung-v186-script">
 (() => {
-  const APP_VERSION = '1.10.8';
+  const APP_VERSION = '1.10.9';
   const MODUS_KEY = 'mein-begleiter-kalender-test-v1-9-1-ansicht';
   const START_KEY = 'mein-begleiter-kalender-test-v1-9-1-startauswahl';
   const ua = navigator.userAgent;
@@ -9284,7 +9386,7 @@
 <script src="v1912510.js?v=personal-10"></script>
 <script src="kosten-erweiterung.js?v=1.10.5"></script>
 <script src="kosten-erstattung-1.10.6.js?v=1.10.6"></script>
-<script src="doppelpruefung-1.10.7.js?v=1.10.8"></script>
+<script src="doppelpruefung-1.10.7.js?v=1.10.9"></script>
 <link rel="stylesheet" href="kalender.css">
 <script src="kalender-engine.js"></script>
 <script src="kalender.js"></script>

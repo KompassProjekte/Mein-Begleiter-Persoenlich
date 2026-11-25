@@ -1,0 +1,39 @@
+PRÜFPROTOKOLL – MEIN BEGLEITER 1.10.9
+Sichere Datenzusammenführung – korrigierte Testversion V2
+Prüfdatum: 25.11.2026
+
+ERGEBNISSE
+
+A. Produktivcode
+PASS – Fehler in mergeDocuments behoben: Normalisierung erfolgt vor Signaturbildung.
+PASS – Regressionstest lädt die produktiven Merge-Funktionen direkt aus index.html.
+
+B. Zusammenführung mit synthetischen Testdaten
+PASS – produktive decrypt-/validate-Funktionen aus index.html entschlüsseln zwei Sicherungsdatensätze getrennt.
+PASS – unterschiedliche Quellkennwörter und Erkennung eines falschen Kennworts.
+PASS – persönliche Datenarrays zusammengeführt.
+PASS – unbekannte zusätzliche Arrays werden berücksichtigt.
+PASS – verschachtelte Objekte werden ohne Überschreiben widerspruchsfreier Felder vereinigt.
+PASS – gleiche Dokumentenmappe mit unterschiedlichen Seiten zusammengeführt.
+PASS – identische Dokumentseiten dedupliziert.
+PASS – unterschiedliche Dokumentdateien bleiben erhalten.
+PASS – Dokumentseiten-Größen und Base64-Daten geprüft.
+PASS – Konflikte bei Mappenmetadaten und Datensatz-IDs führen zum Abbruch.
+PASS – beschädigte Dokumentseitengröße und ungültige Base64-Daten werden abgewiesen.
+PASS – kombinierte Sicherung verschlüsselt und erneut entschlüsselt.
+PASS – Dokumentdateien nach Roundtrip bytegenau mit den Testoriginalen verglichen.
+
+C. Bestehende Prüfungen
+PASS – 17 nichtleere Inline-JavaScript-Blöcke in index.html mit node --check geprüft.
+PASS – tests/zusammenfuehrung.cjs syntaktisch geprüft.
+PASS – Kalenderlogik: 18 Prüfungen bestanden.
+
+EINSCHRÄNKUNGEN / NICHT DURCHGEFÜHRT
+- Keine echten privaten .mbg-Dateien geöffnet.
+- Kein Test mit den tatsächlichen PC- und Tablet-Kennwörtern.
+- Kein Wiederherstellungstest auf einem zweiten physischen Gerät.
+- Keine Aussage über Vollständigkeit der individuellen persönlichen Sicherungen möglich.
+
+FREIGABESTATUS
+KORRIGIERTE TECHNISCHE TESTVERSION – NOCH NICHT FÜR ECHTE DATEN FREIGEGEBEN.
+Vor Verwendung mit persönlichen Sicherungen sind die echten Sicherungsdateien zunächst getrennt zu prüfen, die angezeigten Datenmengen zu kontrollieren, die kombinierte Datei zu erstellen und diese auf einem zweiten Testgerät wiederherzustellen. Die Originaldateien müssen unverändert und separat aufbewahrt werden.

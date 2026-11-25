@@ -1,0 +1,20 @@
+TESTANLEITUNG – VERSION 1.10.9 KORRIGIERTE TESTVERSION V2
+
+WICHTIG: Diese Version ist zunächst nur für synthetische bzw. kontrollierte Tests vorgesehen. Persönliche Originaldateien nicht überschreiben oder löschen.
+
+1. ZIP-Datei in einen neuen, separaten Ordner entpacken.
+2. index.html über den lokalen Testserver öffnen.
+3. Unter „Sicherung“ die Funktion „Zwei Sicherungen zusammenführen (Test)“ öffnen.
+4. Zunächst ausschließlich eigens erstellte Test-Sicherungen verwenden.
+5. Beide Testdateien und ihre jeweiligen Kennwörter getrennt eintragen.
+6. Ein neues Kennwort mit mindestens 12 Zeichen festlegen und wiederholen.
+7. Vor Bestätigung die angezeigten Datenmengen beider Quellen kontrollieren.
+8. Zusammenführung starten und die neu erzeugte .mbg-Datei speichern.
+9. Die kombinierte Datei mit der normalen Wiederherstellungsprüfung auf einem separaten Testgerät prüfen.
+10. Mappen, Seitenzahlen und Originaldateien kontrollieren; Testdateien und Protokoll aufbewahren.
+
+Für den späteren Test mit persönlichen Sicherungen:
+- Zuerst auf beiden Geräten eine neue vollständige verschlüsselte Sicherung erzeugen.
+- Originaldateien separat und unverändert aufbewahren.
+- Erst nach Sichtprüfung der Quellzählungen und bestätigter Testwiederherstellung die kombinierte Sicherung als neue gemeinsame Sicherung übernehmen.
+- Niemals Kennwörter im Chat mitteilen.

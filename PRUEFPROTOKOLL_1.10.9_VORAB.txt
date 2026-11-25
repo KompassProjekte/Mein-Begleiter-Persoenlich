@@ -1,0 +1,16 @@
+Prüfprotokoll – Mein Begleiter 1.10.9 (Vorabprüfung)
+
+Erfolgreich:
+- HTML/JavaScript-Inline-Skripte extrahiert und mit Node.js Syntaxprüfung bestanden.
+- ZIP-Datei-Erstellung und Archivintegrität werden separat geprüft.
+- Zusammenführungslogik erweitert: alle Datenfelder aus beiden Quellen werden berücksichtigt; Arrays werden anhand ID/Inhaltsgleichheit vereinigt; Objektkonflikte und abweichende Werte führen zum Abbruch.
+- Verschlüsselungsparameter im Code entsprechen AES-256-GCM / PBKDF2-HMAC-SHA-256 / 600.000 Iterationen.
+
+Noch offen / nicht als bestanden gewertet:
+- Entschlüsselung der konkreten PC-Sicherung mit dem Nutzerkennwort.
+- Entschlüsselung der konkreten Tablet-Sicherung mit dem Nutzerkennwort.
+- Vergleich der tatsächlichen Datenmengen aus beiden Originaldateien.
+- Prüfung aller Dokumentdateien nach Entschlüsselung.
+- Rücksicherung der erzeugten gemeinsamen Sicherung auf einem zweiten Gerät.
+
+Freigabestatus: NICHT FREIGEGEBEN – kontrollierter Praxistest erforderlich.

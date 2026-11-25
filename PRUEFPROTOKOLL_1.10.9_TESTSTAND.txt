@@ -1,0 +1,26 @@
+MEIN BEGLEITER 1.10.9 – PRÜFPROTOKOLL KORREKTURSTAND SEITENABGLEICH V2
+Stand: 25.11.2026
+
+BESTANDEN – synthetische lokale Tests
+1. Zwei synthetische AES-256-GCM-Sicherungen getrennt entschlüsselt.
+2. Getrennte Kennwörter und Erkennung eines falschen Kennworts geprüft.
+3. Datenarrays einschließlich eines zusätzlichen unbekannten Arrays zusammengeführt.
+4. Verschachtelte Objektbereiche mit disjunkten Feldern rekursiv vereinigt.
+5. Gleiche Dokumentenmappe mit unterschiedlichen Seiten vereinigt.
+6. Identische Dokumentseite nur einmal übernommen.
+7. Unterschiedliche Inhalte als getrennte Dokumentseiten erhalten.
+8. Abweichende Mappenmetadaten lösen Konfliktabbruch aus.
+9. Falsche Dokumentseitengröße löst Abbruch aus.
+10. ID-Konflikte und widersprüchliche Objektwerte lösen kontrollierten Abbruch aus.
+11. Gemeinsame Datei verschlüsselt und wieder entschlüsselt; beide Dokumentseiten erhalten.
+12. Alle 24 Inline-JavaScript-Blöcke der index.html mit node --check syntaktisch geprüft.
+13. ZIP-Archivintegrität geprüft.
+
+GRENZEN
+- Ausschließlich künstliche Testdaten; keine privaten .mbg-Sicherungen entschlüsselt.
+- Noch kein vollständiger Test mit den persönlichen PC- und Tablet-Dateien.
+- Noch kein Wiederherstellungstest auf einem zweiten Gerät.
+- Daher keine Freigabe für produktive Verwendung oder GitHub-main.
+
+SICHERHEITSVERHALTEN
+Die Zusammenführung erzeugt eine separate neue verschlüsselte .mbg-Datei. Sie verändert weder die beiden Quelldateien noch den lokalen App-Datenbestand. Es erfolgt kein automatischer Import und keine Cloud-Übertragung.

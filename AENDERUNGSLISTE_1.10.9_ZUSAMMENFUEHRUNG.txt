@@ -1,0 +1,16 @@
+MEIN BEGLEITER 1.10.9 – ÄNDERUNGSLISTE DATENZUSAMMENFÜHRUNG
+Stand: 25.11.2026 – technischer Korrekturstand Seitenabgleich v2
+
+- Zwei .mbg-Sicherungen werden lokal und mit getrennten Kennwörtern entschlüsselt.
+- AES-256-GCM und PBKDF2-HMAC-SHA-256 mit 600.000 Iterationen bleiben erhalten.
+- Datenarrays werden anhand stabiler IDs abgeglichen; gleiche IDs mit abweichenden Inhalten führen zum Abbruch.
+- Verschachtelte Objektbereiche werden rekursiv vereinigt, sofern keine widersprüchlichen Blattwerte vorliegen.
+- Dokumentenmappen mit gleicher ID und identischen Metadaten werden zusammengeführt.
+- Dokumentseiten werden einzeln abgeglichen. Identische Datei-Seiten (Name, Typ, Größe und Inhalt) werden dedupliziert.
+- Seiten mit gleichem Namen, aber unterschiedlichem Inhalt bleiben beide erhalten.
+- Abweichende Metadaten derselben Mappe oder fehlerhafte Seitengrößen führen zum sicheren Abbruch.
+- Die Gesamtgröße der zusammengeführten Mappe wird neu berechnet.
+- Vorschau zeigt zusätzlich Einnahmen, Nebenwirkungen, Behandlungsschritte und Dokumentbytes.
+- Service-Worker-Cachekennung geändert, damit der Korrekturstand nicht aus einem alten Cache geladen wird.
+
+WICHTIG: Die Funktion erstellt eine neue verschlüsselte .mbg-Datei. Sie importiert das Ergebnis nicht in den laufenden lokalen Datenbestand. Originaldateien und lokale App-Daten bleiben unverändert.
