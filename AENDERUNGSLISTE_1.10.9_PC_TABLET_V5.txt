@@ -1,0 +1,16 @@
+MEIN BEGLEITER – VERSION 1.10.9
+PC-/TABLET-BESCHRIFTUNG – TESTSTAND V5
+Stand: 26.11.2026
+
+- Quelle A ist ausdrücklich als PC-Sicherung beschriftet.
+- Quelle B ist ausdrücklich als Tablet-Sicherung beschriftet.
+- Kennwortfelder heißen „Kennwort der PC-Sicherung“ und „Kennwort der Tablet-Sicherung“.
+- Entschlüsselungsstatus und abschließende Kontrollmeldung nennen PC und Tablet.
+- Die Kontrollmeldung zeigt Dateinamen und erkannte Daten-/Dokumentmengen getrennt.
+- Die neue Sicherung protokolliert Quellrolle, Sicherungs-ID, Erstellungszeitpunkt und Dateiname.
+- Der Cache wurde auf V5 angehoben, damit die Änderung nicht durch den alten Service-Worker verdeckt wird.
+
+WICHTIGE GRENZE:
+Die App kann aus dem Inhalt einer .mbg-Datei nicht kryptografisch beweisen, ob sie vom PC oder Tablet stammt.
+Die Zuordnung PC = Quelle A und Tablet = Quelle B wird durch die feste Auswahlreihenfolge vorgenommen.
+Vor der Bestätigung müssen Dateiname und angezeigte Datenmengen kontrolliert werden.
