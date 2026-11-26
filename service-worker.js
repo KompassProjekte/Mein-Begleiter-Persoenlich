@@ -1,4 +1,4 @@
-const CACHE = 'mein-begleiter-kalender-test-cache-v1-10-9-seitenabgleich-v3';
+const CACHE = 'mein-begleiter-kalender-test-cache-v1-10-9-seitenabgleich-v4-konfliktfix';
 const BASIS = new URL('./', self.location.href).pathname;
 const PFLICHTDATEIEN = [
   BASIS,

@@ -1,0 +1,33 @@
+PRÜFPROTOKOLL – MEIN BEGLEITER 1.10.9 KONFLIKTFIX
+Prüfdatum: 26.11.2026
+
+A. Gezielter Fehlerfall
+PASS – synthetische Quelle A setzt atemfrequenz sichtbar=false.
+PASS – synthetische Quelle B setzt atemfrequenz sichtbar=true.
+PASS – zusammengeführte Anzeigepräferenz bleibt sichtbar=true.
+PASS – beide ursprünglichen Werte, der angewendete Wert und die Regel werden protokolliert.
+PASS – Protokoll bleibt nach Verschlüsselung und erneuter Entschlüsselung erhalten.
+
+B. Schutz vor unzulässigem automatischem Überschreiben
+PASS – abweichende persönliche Zielwerte (z. B. pulsMin 55 gegenüber 60) führen weiterhin zum kontrollierten Abbruch.
+PASS – widersprüchliche Datensatz-IDs führen weiterhin zum Abbruch.
+PASS – widersprüchliche Dokumentenmappen-Metadaten führen weiterhin zum Abbruch.
+
+C. Zusammenführung und Dateien
+PASS – produktive Merge-Funktionen aus index.html werden durch tests/zusammenfuehrung.cjs getestet.
+PASS – unterschiedliche Dokumentseiten bleiben erhalten.
+PASS – identische Dokumentseiten werden dedupliziert.
+PASS – Dokumentseiten-Größe und Base64-Daten werden geprüft.
+PASS – Dokumentdatei-Bytes bleiben nach Verschlüsselung und erneuter Entschlüsselung bytegenau erhalten.
+PASS – getrennte Quellkennwörter und Erkennung eines falschen Kennworts.
+
+D. Grenzen
+- Ausschließlich synthetische Testdaten verwendet.
+- Private PC- und Tablet-Sicherungen wurden nicht geöffnet oder verändert.
+- Kein Test mit echten Sicherungskennwörtern.
+- Kein Wiederherstellungstest auf einem zweiten physischen Gerät.
+- Die Version ist weiterhin eine Testversion und noch nicht für die endgültige Wiederherstellung freigegeben.
+
+FREIGABESTATUS
+GEZIELTER KONFLIKTFIX MIT SYNTHETISCHEN TESTS BESTANDEN.
+Vor einer Verwendung mit persönlichen Sicherungen sind die tatsächlichen Datenmengen erneut zu kontrollieren und die neue Sicherung auf einem separaten Testgerät wiederherzustellen.

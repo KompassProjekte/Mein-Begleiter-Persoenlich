@@ -1,0 +1,22 @@
+MEIN BEGLEITER – VERSION 1.10.9
+Korrektur der sicheren Datenzusammenführung – Tagescheck-Einstellungen
+Stand: 26.11.2026
+
+1. KONFLIKTBEHANDLUNG
+- Der Unterschied bei ausgabeEntwuerfe.__tagescheckEinstellungen.sichtbar.atemfrequenz wird als Anzeigepräferenz behandelt.
+- Das Feld bleibt sichtbar, wenn mindestens eine Quelle es sichtbar geschaltet hatte.
+- Beide Quellwerte, der angewendete Wert und die Regel werden in zusammenfuehrung.einstellungsKonflikte protokolliert.
+- Andere widersprüchliche Werte, insbesondere persönliche Zielwerte, Datensätze mit gleicher ID und Dokumentenmetadaten, führen weiterhin zum kontrollierten Abbruch.
+
+2. TRANSPARENZ
+- Die Vorschau bezeichnet die Dateien neutral als Quelle A und Quelle B und unterstellt nicht, dass Quelle A der PC ist.
+- Erkannte Tagescheck-Anzeigeabweichungen samt Quellwerten werden vor der Bestätigung angezeigt.
+- Die Abschlussmeldung nennt die Anzahl protokollierter Einstellungskonflikte.
+
+3. CACHE
+- Der Service-Worker-Cache wurde auf v4-konfliktfix angehoben.
+
+4. DATENSCHUTZ UND DATENERHALT
+- Die Zusammenführung läuft lokal im Browser.
+- Originaldateien und lokaler Datenbestand werden nicht überschrieben.
+- Das Konfliktprotokoll wird Bestandteil der neu verschlüsselten .mbg-Datei.
